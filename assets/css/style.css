@@ -1,0 +1,150 @@
+/* Custom Black & Green Cyber Theme for Nishitha De Alwis */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #10b981;
+  --primary-neon: #00ff88;
+  --primary-hover: #059669;
+  --accent-cyan: #06b6d4;
+  --bg-deep: #050806;
+  --bg-card: rgba(9, 15, 11, 0.85);
+  --border-green: rgba(16, 185, 129, 0.18);
+  --border-green-hover: rgba(0, 255, 136, 0.5);
+  --glow-color: rgba(16, 185, 129, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-deep);
+}
+
+body {
+  background-color: #050806;
+  color: #e2e8f0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glassmorphism Black & Green Cards */
+.glass-panel {
+  background: rgba(8, 14, 10, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-green);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-nav {
+  background: rgba(5, 8, 6, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+/* Cyber Matrix Mesh Background */
+.bg-gradient-mesh {
+  background-color: #050806;
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+    radial-gradient(at 85% 20%, rgba(0, 255, 136, 0.08) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(5, 150, 105, 0.1) 0px, transparent 50%),
+    linear-gradient(rgba(16, 185, 129, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Text Gradients */
+.gradient-green-text {
+  background: linear-gradient(135deg, #00ff88 0%, #10b981 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-green-sub {
+  background: linear-gradient(135deg, #a7f3d0 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Green Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050806;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #143022;
+  border-radius: 4px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Cyber Glow Hover Effects */
+.hover-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px -10px rgba(0, 255, 136, 0.2);
+  border-color: rgba(0, 255, 136, 0.45);
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.15);
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 4s ease-in-out 2s infinite;
+}
+
+/* Terminal Cursor */
+.cursor-blink {
+  display: inline-block;
+  width: 3px;
+  background-color: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Subtle code card line numbers */
+.code-line {
+  display: flex;
+  line-height: 1.6;
+}
+
+.code-num {
+  width: 2rem;
+  color: #3b5344;
+  user-select: none;
+  text-align: right;
+  margin-right: 1.25rem;
+}

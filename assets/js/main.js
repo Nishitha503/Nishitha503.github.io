@@ -181,4 +181,91 @@ document.addEventListener('DOMContentLoaded', () => {
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
+
+  // 8. Top Scroll Progress Bar
+  const scrollProgress = document.getElementById('scroll-progress');
+  if (scrollProgress) {
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+    }, { passive: true });
+  }
+
+  // 9. Scroll Reveal Animations (IntersectionObserver)
+  const revealTargets = document.querySelectorAll(
+    'section > div > div.text-center, .glass-panel, .project-card'
+  );
+  revealTargets.forEach((el, idx) => {
+    if (!el.closest('header') && !el.closest('footer') && !el.closest('#hero')) {
+      el.classList.add('reveal');
+      const delayIndex = idx % 4;
+      if (delayIndex > 0) {
+        el.classList.add(`reveal-delay-${delayIndex}`);
+      }
+    }
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // 10. Matrix / Cyber Digital Rain Canvas Background
+  const canvas = document.getElementById('cyber-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\*+-=;$#@%&';
+    const fontSize = 14;
+    let columns = 0;
+    let drops = [];
+
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+    }
+
+    initCanvas();
+    window.addEventListener('resize', initCanvas);
+
+    let lastTime = 0;
+    const frameInterval = 45; // ~22fps for smooth, low-CPU cyber rain
+
+    function drawMatrix(timestamp) {
+      if (timestamp - lastTime >= frameInterval) {
+        lastTime = timestamp;
+        ctx.fillStyle = 'rgba(5, 8, 6, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars.charAt(Math.floor(Math.random() * chars.length));
+          const isHead = Math.random() > 0.92;
+          ctx.fillStyle = isHead ? '#a7f3d0' : '#10b981';
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+      requestAnimationFrame(drawMatrix);
+    }
+
+    requestAnimationFrame(drawMatrix);
+  }
 });

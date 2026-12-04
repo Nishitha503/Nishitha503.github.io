@@ -268,4 +268,221 @@ document.addEventListener('DOMContentLoaded', () => {
 
     requestAnimationFrame(drawMatrix);
   }
+
+  // 11. Interactive Developer Terminal Modal
+  const terminalModal = document.getElementById('terminal-modal');
+  const openTerminalBtn = document.getElementById('open-terminal-btn');
+  const closeTerminalBtn = document.getElementById('close-terminal-btn');
+  const closeTerminalDot = document.getElementById('close-terminal-dot');
+  const terminalForm = document.getElementById('terminal-form');
+  const terminalInput = document.getElementById('terminal-input');
+  const terminalOutput = document.getElementById('terminal-output');
+
+  const commandHistory = [];
+  let historyIndex = -1;
+
+  function openTerminal() {
+    if (!terminalModal) return;
+    terminalModal.classList.remove('hidden');
+    terminalModal.classList.add('flex');
+    setTimeout(() => terminalInput?.focus(), 50);
+  }
+
+  function closeTerminal() {
+    if (!terminalModal) return;
+    terminalModal.classList.add('hidden');
+    terminalModal.classList.remove('flex');
+  }
+
+  openTerminalBtn?.addEventListener('click', openTerminal);
+  closeTerminalBtn?.addEventListener('click', closeTerminal);
+  closeTerminalDot?.addEventListener('click', closeTerminal);
+  terminalModal?.addEventListener('click', (e) => {
+    if (e.target === terminalModal) closeTerminal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (terminalModal?.classList.contains('hidden')) {
+        openTerminal();
+      } else {
+        closeTerminal();
+      }
+    } else if (e.key === 'Escape') {
+      closeTerminal();
+      closeProjectModal();
+    }
+  });
+
+  function appendTerminalLine(html) {
+    if (!terminalOutput) return;
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  const terminalCommands = {
+    help: () => `
+      <div class="text-emerald-300 space-y-1">
+        <p class="font-semibold">Available Commands:</p>
+        <p><span class="text-emerald-400">whoami</span>     - About Nishitha Shehara De Alwis</p>
+        <p><span class="text-emerald-400">education</span>  - University & Academic background</p>
+        <p><span class="text-emerald-400">skills</span>     - Core languages, frameworks & AI stack</p>
+        <p><span class="text-emerald-400">projects</span>   - Featured GitHub repositories</p>
+        <p><span class="text-emerald-400">socials</span>    - GitHub, LinkedIn & Email</p>
+        <p><span class="text-emerald-400">clear</span>      - Clear terminal screen</p>
+        <p><span class="text-emerald-400">exit</span>       - Close terminal</p>
+      </div>`,
+    whoami: () => `<p class="text-gray-300"><span class="text-emerald-400 font-semibold">Nishitha Shehara De Alwis</span> — BSc (Hons) Computer Science Undergraduate at Plymouth University (UK) / NSBM Green University, Sri Lanka. Passionate about AI, Marine Analytics, and Full-Stack Engineering.</p>`,
+    education: () => `<p class="text-gray-300">🎓 <span class="text-emerald-400">BSc (Hons) in Computer Science</span> (2023 - Present)<br/>Plymouth University, UK &bull; NSBM Green University, Sri Lanka</p>`,
+    skills: () => `<p class="text-gray-300"><span class="text-emerald-400">Languages:</span> Python, JS/TS, C#, C/C++, Java, PHP, Dart<br/><span class="text-emerald-400">Web & Mobile:</span> React, Next.js, Node.js, Express, Flask, Flutter, Tailwind<br/><span class="text-emerald-400">AI & Data:</span> PyTorch, TensorFlow, Pandas, NumPy, Apache Spark<br/><span class="text-emerald-400">Cloud/DevOps:</span> AWS, Azure, GCP, Docker, GitHub Actions</p>`,
+    projects: () => `<div class="text-gray-300 space-y-1"><p>1. <span class="text-emerald-400">OceanPulse</span> — AI Potential Fishing Zone Predictor & A* Route Planner</p><p>2. <span class="text-emerald-400">IRD-FRU</span> — Inland Revenue Dept Forced Registration Master System</p><p>3. <span class="text-emerald-400">fullstack-ecommerce-platform</span> — React/Node/MongoDB E-Commerce</p><p>4. <span class="text-emerald-400">Novix IT Solutions</span> &amp; <span class="text-emerald-400">wedding-invitation</span></p></div>`,
+    socials: () => `<p class="text-gray-300">GitHub: <a href="https://github.com/Nishitha503" target="_blank" class="text-emerald-400 underline">github.com/Nishitha503</a><br/>LinkedIn: <a href="https://linkedin.com/in/nishithadealwis" target="_blank" class="text-emerald-400 underline">linkedin.com/in/nishithadealwis</a><br/>Email: <a href="mailto:nishithadealwis5@gmail.com" class="text-emerald-400 underline">nishithadealwis5@gmail.com</a></p>`
+  };
+
+  terminalForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = terminalInput.value.trim();
+    if (!raw) return;
+
+    commandHistory.unshift(raw);
+    historyIndex = -1;
+    appendTerminalLine(`<p><span class="text-emerald-400 font-bold">nishitha@dev:~$</span> <span class="text-white">${raw.replace(/</g, '&lt;')}</span></p>`);
+
+    const cmd = raw.toLowerCase();
+    if (cmd === 'clear') {
+      terminalOutput.innerHTML = '';
+    } else if (cmd === 'exit') {
+      closeTerminal();
+    } else if (terminalCommands[cmd]) {
+      appendTerminalLine(terminalCommands[cmd]());
+    } else {
+      appendTerminalLine(`<p class="text-red-400">Command not found: '${raw.replace(/</g, '&lt;')}'. Type <span class="text-emerald-400">help</span> for available commands.</p>`);
+    }
+
+    terminalInput.value = '';
+  });
+
+  terminalInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (historyIndex < commandHistory.length - 1) {
+        historyIndex++;
+        terminalInput.value = commandHistory[historyIndex];
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIndex > 0) {
+        historyIndex--;
+        terminalInput.value = commandHistory[historyIndex];
+      } else {
+        historyIndex = -1;
+        terminalInput.value = '';
+      }
+    }
+  });
+
+  // 12. Project Detail Modal
+  const projectModal = document.getElementById('project-modal');
+  const closeProjectModalBtn = document.getElementById('close-project-modal');
+  const modalCategory = document.getElementById('modal-project-category');
+  const modalTitle = document.getElementById('modal-project-title');
+  const modalDesc = document.getElementById('modal-project-desc');
+  const modalHighlights = document.getElementById('modal-project-highlights');
+  const modalTech = document.getElementById('modal-project-tech');
+  const modalLink = document.getElementById('modal-project-link');
+
+  const projectDetailsData = [
+    {
+      category: 'AI & Marine Geospatial Research',
+      title: 'OceanPulse (සාගර ස්පන්දන)',
+      desc: 'AI-Powered Potential Fishing Zone (PFZ) Predictor and Fuel-Optimal Route Planner for Sri Lankan Fisheries.',
+      highlights: [
+        'Synthesizes satellite Sea Surface Temperature (SST) gradients and Chlorophyll-a data.',
+        'Current-aware A* pathfinding algorithm with Sri Lanka land-mass avoidance.',
+        'Reduces vessel diesel consumption by 15% - 25% per voyage.',
+        'Bilingual English & Sinhala interface with offline PWA support.'
+      ],
+      tech: ['Python', 'Machine Learning', 'Satellite Data', 'A* Pathfinding'],
+      link: 'https://github.com/Nishitha503/oceanpulse'
+    },
+    {
+      category: 'Enterprise & Govt System',
+      title: 'IRD-FRU Master Intelligence System',
+      desc: 'Enterprise application designed for the Forced Registration Unit (FRU) of the Department of Inland Revenue Sri Lanka.',
+      highlights: [
+        'Multi-source Excel/CSV import with intelligent dynamic column mapping.',
+        'Validates old 9-digit and new 12-digit Sri Lankan NIC formats.',
+        'Evaluates statutory tax thresholds (TIN, 18% VAT, SSCL) automatically.',
+        'Generates Multi-Tab Master Excel files and Section 102 PDF Notices.'
+      ],
+      tech: ['React', 'Node.js', 'Tax Rule Engine', 'Excel / PDF'],
+      link: 'https://github.com/Nishitha503/IRD-FRU'
+    },
+    {
+      category: 'Computer Science Project',
+      title: 'Full-Stack E-Commerce Platform',
+      desc: 'A full-stack e-commerce web platform developed as an individual Computer Science university project.',
+      highlights: [
+        'Dynamic product catalog with search, filtering, and cart management.',
+        'Secure JWT authentication and role-based admin dashboard.',
+        'RESTful API architecture backed by MongoDB Atlas.'
+      ],
+      tech: ['React.js', 'Node.js', 'Express', 'MongoDB'],
+      link: 'https://github.com/Nishitha503/fullstack-ecommerce-platform'
+    },
+    {
+      category: 'Web & Digital Engineering',
+      title: 'Novix IT Solutions Platform',
+      desc: 'Modern responsive enterprise showcase platform with streamlined user experience and performant web assets.',
+      highlights: [
+        'Mobile-first responsive layout built with Next.js and Tailwind CSS.',
+        'Optimized Core Web Vitals and clean TypeScript components.'
+      ],
+      tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
+      link: 'https://github.com/Nishitha503'
+    },
+    {
+      category: 'Interactive Web Experience',
+      title: 'Digital Event Platform & Invitation',
+      desc: 'Modern responsive wedding invitation web application with dual-day schedules, GPS navigation, and audio.',
+      highlights: [
+        'Dual-day interactive schedule with integrated Google Maps links.',
+        'Built-in HTML5 background audio player and live RSVP.'
+      ],
+      tech: ['JavaScript', 'Tailwind CSS', 'HTML5 Audio'],
+      link: 'https://github.com/Nishitha503/wedding-invitation'
+    }
+  ];
+
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.add('hidden');
+    projectModal.classList.remove('flex');
+  }
+
+  closeProjectModalBtn?.addEventListener('click', closeProjectModal);
+  projectModal?.addEventListener('click', (e) => {
+    if (e.target === projectModal) closeProjectModal();
+  });
+
+  projectCards.forEach((card, index) => {
+    const data = projectDetailsData[index];
+    if (!data) return;
+    card.classList.add('cursor-pointer');
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      modalCategory.textContent = data.category;
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.desc;
+      modalHighlights.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+      modalTech.innerHTML = data.tech.map(t => `<span class="px-2.5 py-1 rounded text-xs font-mono bg-black text-emerald-300 border border-emerald-500/30">${t}</span>`).join('');
+      modalLink.href = data.link;
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      if (window.lucide) window.lucide.createIcons();
+    });
+  });
 });

@@ -1,87 +1,70 @@
-# 🚀 Nishitha - Personal Portfolio Website
+# 💻 Nishitha Shehara De Alwis — Developer Portfolio
 
-A modern, responsive, high-performance personal portfolio website built with **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript**.
+[![Live Demo](https://img.shields.io/badge/Live_Site-nishitha503.github.io-10B981?style=for-the-badge&logo=githubpages&logoColor=white)](https://nishitha503.github.io)
+[![GitHub](https://img.shields.io/badge/GitHub-Nishitha503-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nishitha503)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-nishithadealwis-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nishithadealwis)
 
----
-
-## 🌟 Key Features
-
-- **Modern Glassmorphic UI**: Sleek dark mode by default with light/dark theme toggle.
-- **Dynamic Typing Animation**: Interactive hero title rotator ("Software Engineer", "Full Stack Developer", etc.).
-- **Interactive Code Window**: Developer profile card with live syntax styling.
-- **Category Project Filtering**: Smooth filter buttons for Full Stack, Frontend, and Backend projects.
-- **Milestone Timeline**: Clean visual representation of work experience and academic background.
-- **Mobile Responsive**: Fully responsive navbar with mobile drawer menu.
-- **Working Interactive Contact Form**: With simulated send state and success toast alert.
-- **SEO & Social Share Ready**: Pre-configured OpenGraph metadata.
-- **Zero Heavy Build Dependencies**: Opens instantly in any browser without requiring `npm install` or complex build steps.
+Personal developer portfolio for **Nishitha Shehara De Alwis**, BSc (Hons) Computer Science undergraduate at **Plymouth University (UK)** / **NSBM Green University (Sri Lanka)**. Designed with a **Cyber Black & Green** aesthetic and built with zero-build static web technologies for instant loading on GitHub Pages.
 
 ---
 
-## 📁 File Structure
+## ✨ Key Features
+
+- **Cyber Black & Green Glassmorphism UI**: Deep obsidian `#050806` palette with glowing emerald/mint accents and responsive layout.
+- **Matrix Digital Rain Canvas**: Lightweight `<canvas>` cyber background animation (`#cyber-canvas`).
+- **Interactive Developer Terminal (`Ctrl + K`)**: Built-in command-line shell supporting `help`, `whoami`, `education`, `skills`, `projects`, `socials`, `clear`, and `exit` with arrow-key command history.
+- **Project Detail Modals & Category Filtering**: Filter projects (`All`, `AI & Marine Research`, `Enterprise & Govt`, `Full Stack Web`) and click any project card to view architecture highlights and repository links.
+- **3D Perspective Card Tilt & Cursor Spotlight**: Subtle interactive hover physics and mouse-tracking emerald spotlight on desktop.
+- **Scroll Reveal & Progress Bar**: Smooth `IntersectionObserver` reveal animations and a top neon scroll progress indicator.
+- **Live GitHub Stats**: Embedded `shadow_green` GitHub statistics, contribution streak, and top languages widgets.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Markup & Styling**: HTML5, Tailwind CSS (CDN), Custom CSS3 (`assets/css/style.css`)
+- **Interactivity**: Vanilla JavaScript (`assets/js/main.js`)
+- **Icons & Typography**: Lucide Icons, Plus Jakarta Sans & JetBrains Mono
+- **Hosting**: GitHub Pages (`main` branch)
+
+---
+
+## 📁 Project Structure
 
 ```text
-Nishitha Personal Web/
-├── index.html            # Main HTML file containing all sections
-├── README.md             # Guide & documentation
+Nishitha503.github.io/
+├── index.html             # Main portfolio page (sections, terminal & project modals)
+├── README.md              # Project documentation
 └── assets/
     ├── css/
-    │   └── style.css     # Custom animations, glassmorphism, glowing effects
+    │   └── style.css      # Cyber black-green theme, glassmorphism, animations
     ├── js/
-    │   └── main.js       # Theme switcher, mobile menu, typing effect, filters
+    │   └── main.js        # Matrix canvas, terminal shell, modals, filters, tilt
     └── img/
-        └── resume.pdf    # Placeholder CV file (replace with your actual CV)
+        ├── profile.png    # Profile portrait
+        ├── profile.jpg    # Profile portrait (JPEG copy)
+        └── resume.pdf     # Resume / CV placeholder
 ```
 
 ---
 
-## 🖥️ How to Run Locally (ඔබේ පරිගණකයේ preview කර බලන ආකාරය)
+## 🖥️ Quick Local Preview
 
-### Method 1: Direct Open (හරිම ලේසියි)
-Simply double-click on `index.html` to open it directly in Chrome, Edge, Brave, or Firefox.
+Run a lightweight static server from the repository root:
 
-### Method 2: Local Server (Recommended)
-You can run a local test server using Python or VS Code:
-
-**Using Python:**
 ```bash
 python -m http.server 3000
 ```
-Then visit `http://localhost:3000` in your web browser.
 
-**Using VS Code:**
-Install the **Live Server** extension, right-click on `index.html`, and click **"Open with Live Server"**.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## ✏️ How to Customize (තොරතුරු වෙනස් කරගන්නේ කෙසේද)
+## 👤 Author & Links
 
-1. **Profile Photo / Avatar**:
-   - In `index.html`, search for `<!-- About Left: Avatar / Bio card -->`. You can place your image inside `assets/img/profile.jpg` and replace the SVG icon with:
-     ```html
-     <img src="assets/img/profile.jpg" alt="Nishitha" class="w-full h-full object-cover">
-     ```
-2. **Resume / CV**:
-   - Save your actual CV as `assets/img/resume.pdf` (or update the filename in `index.html`).
-3. **Social Media & Contact Links**:
-   - Search for `https://github.com`, `https://linkedin.com`, and `mailto:contact@nishitha.dev` in `index.html` and replace them with your actual profiles.
-4. **Projects & Skills**:
-   - Update project titles, descriptions, and tags in the `#projects` section of `index.html`.
+**Nishitha Shehara De Alwis**
 
----
-
-## 🌐 How to Host for FREE on GitHub Pages (නොමිලේ අන්තර්ජාලයට දාන්නේ කෙසේද)
-
-### Option 1: GitHub Pages (100% Free & Custom Domain Support)
-1. Go to [GitHub.com](https://github.com) and create a new public repository named `portfolio` (or `<your-username>.github.io`).
-2. Upload all the files from this folder (`index.html`, `assets/`, etc.) to the repository.
-3. Go to the repository **Settings** -> **Pages**.
-4. Under **Branch**, select `main` (or `master`), select folder `/ (root)`, and click **Save**.
-5. Within 1-2 minutes, your website will be live at:
-   `https://<your-username>.github.io/<repository-name>/`!
-
-### Option 2: Vercel / Netlify (Drop and Deploy)
-1. Go to [Netlify Drop](https://app.netlify.com/drop) or [Vercel](https://vercel.com).
-2. Drag and drop the `Nishitha Personal Web` folder.
-3. Your site is deployed live in under 15 seconds with free SSL/HTTPS!
-
+- 🌐 **Portfolio**: [https://nishitha503.github.io](https://nishitha503.github.io)
+- 🐙 **GitHub**: [https://github.com/Nishitha503](https://github.com/Nishitha503)
+- 💼 **LinkedIn**: [https://www.linkedin.com/in/nishithadealwis](https://www.linkedin.com/in/nishithadealwis)
+- 📧 **Email**: [nishithadealwis5@gmail.com](mailto:nishithadealwis5@gmail.com)
